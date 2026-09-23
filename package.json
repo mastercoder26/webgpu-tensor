@@ -1,0 +1,23 @@
+{
+  "name": "webgpu-tensor",
+  "version": "0.1.0",
+  "description": "From-scratch TypeScript + WGSL WebGPU tensor computation library with CPU reference backend and real benchmarks.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsx scripts/generate_wgsl.ts && tsc -p tsconfig.build.json && tsx scripts/build_browser_harness.ts",
+    "test": "tsx scripts/generate_wgsl.ts && vitest run",
+    "typecheck": "tsx scripts/generate_wgsl.ts && tsc --noEmit",
+    "bench": "tsx scripts/generate_wgsl.ts && tsx benchmarks/run_all.ts",
+    "bench:quick": "tsx scripts/generate_wgsl.ts && tsx benchmarks/run_all.ts --quick"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@webgpu/types": "0.1.68",
+    "esbuild": "0.28.2",
+    "playwright": "1.61.1",
+    "tsx": "4.21.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

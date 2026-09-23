@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-browser/
+coverage/
+*.tsbuildinfo
+.DS_Store
