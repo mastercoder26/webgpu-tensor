@@ -1,0 +1,270 @@
+{
+  "project": "webgpu-tensor",
+  "title": "WebGPU Tensor",
+  "generated_at": "2026-12-10T23:10:45.401Z",
+  "panels": [
+    {
+      "kind": "line",
+      "title": "(a) Matmul throughput vs matrix size",
+      "x_label": "log2(matrix dimension N)",
+      "y_label": "GFLOP/s",
+      "series": [
+        {
+          "name": "GPU naive",
+          "x": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "y": [
+            2.621,
+            20.97,
+            83.89,
+            122,
+            165.8,
+            187.1
+          ]
+        },
+        {
+          "name": "GPU tiled 16x16",
+          "x": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "y": [
+            2.621,
+            20.97,
+            111.8,
+            335.5,
+            488.1,
+            423.7
+          ]
+        },
+        {
+          "name": "GPU register 4x4",
+          "x": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "y": [
+            1.748,
+            20.97,
+            37.28,
+            447.4,
+            429.5,
+            614.7
+          ]
+        },
+        {
+          "name": "CPU cache-blocked",
+          "x": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "y": [
+            2.561,
+            3.845,
+            4.858,
+            4.885,
+            4.774,
+            4.29
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "bar",
+      "title": "(b) GPU speedup over CPU by operation",
+      "x_label": "Operation",
+      "y_label": "Speedup over CPU (x)",
+      "groups": [
+        "matmul",
+        "softmax",
+        "layernorm",
+        "rmsnorm",
+        "gelu",
+        "attention"
+      ],
+      "series": [
+        {
+          "name": "GPU / CPU",
+          "values": [
+            89.97,
+            34.12,
+            19.02,
+            11.6,
+            202.8,
+            64.72
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "line",
+      "title": "(c) Attention latency vs sequence length",
+      "x_label": "Sequence length",
+      "y_label": "Latency (ms)",
+      "x_scale": "log",
+      "series": [
+        {
+          "name": "Naive 3-pass",
+          "x": [
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096
+          ],
+          "y": [
+            0.4,
+            0.5,
+            2.1,
+            6.35,
+            16.9,
+            91.9
+          ]
+        },
+        {
+          "name": "Flash attention",
+          "x": [
+            128,
+            256,
+            512,
+            1024,
+            2048,
+            4096
+          ],
+          "y": [
+            0.5,
+            1.2,
+            1.5,
+            3.55,
+            13.5,
+            46.1
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "bar",
+      "title": "(d) Peak GPU memory: naive vs flash attention",
+      "x_label": "Sequence length",
+      "y_label": "Peak pooled memory (MiB)",
+      "groups": [
+        "128",
+        "256",
+        "512",
+        "1024",
+        "2048",
+        "4096"
+      ],
+      "series": [
+        {
+          "name": "Naive 3-pass",
+          "values": [
+            1,
+            3,
+            10,
+            36,
+            136,
+            528
+          ]
+        },
+        {
+          "name": "Flash attention",
+          "values": [
+            0.5,
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "heatmap",
+      "title": "(e) Tiled matmul autotune sweep",
+      "x_label": "Matrix size",
+      "y_label": "Workgroup tile size",
+      "x_labels": [
+        "256",
+        "512",
+        "1024",
+        "2048"
+      ],
+      "y_labels": [
+        "4",
+        "8",
+        "16"
+      ],
+      "matrix": [
+        [
+          37.28,
+          127.8,
+          183.5,
+          186.6
+        ],
+        [
+          67.11,
+          268.4,
+          488.1,
+          559.6
+        ],
+        [
+          83.89,
+          127.8,
+          523.8,
+          604.9
+        ]
+      ],
+      "value_format": ".1f"
+    },
+    {
+      "kind": "bar",
+      "title": "(f) Numerical error vs float64 reference",
+      "x_label": "Kernel",
+      "y_label": "Max abs error (units of 1e-7)",
+      "groups": [
+        "matmul",
+        "softmax",
+        "layernorm",
+        "rmsnorm",
+        "gelu",
+        "attn naive",
+        "attn flash"
+      ],
+      "series": [
+        {
+          "name": "GPU max abs error",
+          "values": [
+            29.76,
+            0.1079,
+            3.359,
+            5.759,
+            2.191,
+            7.36,
+            2.236
+          ]
+        }
+      ]
+    }
+  ]
+}
